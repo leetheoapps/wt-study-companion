@@ -11,7 +11,7 @@ HEAD='''<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WT Study">
 <meta name="theme-color" content="#2f6b5e">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="wtc-icon-180.png">
 <style>#netpill{position:fixed;right:10px;bottom:84px;z-index:99;font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #ddd;color:#555;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;transition:opacity .4s}#netpill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#3a9a5b}#netpill.off i{background:#c8862a}#netpill.fade{opacity:0}</style>
 <script type="application/json" id="embeddedWeeks">'''+json.dumps(wk,ensure_ascii=False).replace('</','<\\/')+'</script>\n'
 t=re.search(r'<title>[^<]*</title>',h).group(0); h=h.replace(t,t+'\n'+HEAD,1)
@@ -28,5 +28,5 @@ shutil.copy('weeks/index.json','pwa/weeks/index.json')
 for x in json.load(open('weeks/index.json')): shutil.copy(f'weeks/{x}.json',f'pwa/weeks/{x}.json')
 ver=hashlib.sha1(h.encode()).hexdigest()[:10]
 open('pwa/sw.js','w').write(open('tools/sw.template.js').read().replace('__VER__',ver))
-for f in ('manifest.webmanifest','icon-180.png','icon-512.png','.nojekyll'):shutil.copy('tools/'+f,'pwa/'+f)
+for f in ('manifest.webmanifest','wtc-icon-180.png','wtc-icon-512.png','.nojekyll'):shutil.copy('tools/'+f,'pwa/'+f)
 print('built',len(h)//1024,'KB | weeks:',ids,'| cache',ver)
