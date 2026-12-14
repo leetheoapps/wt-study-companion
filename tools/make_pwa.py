@@ -6,15 +6,12 @@ cut=(datetime.date.today()-datetime.timedelta(days=13)).isoformat()
 ids=sorted(x for x in json.load(open('weeks/index.json')) if x>=cut)
 wk=[json.load(open(f'weeks/{x}.json')) for x in ids]
 for w in wk: w.setdefault('id',w['start'])
-HEAD='''<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="WT Study">
-<meta name="theme-color" content="#2f6b5e">
-<link rel="apple-touch-icon" href="wsc-icon-180.png">
-<style>#netpill{position:fixed;right:10px;bottom:84px;z-index:99;font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #ddd;color:#555;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;transition:opacity .4s}#netpill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#3a9a5b}#netpill.off i{background:#c8862a}#netpill.fade{opacity:0}</style>
+# home-screen tags must sit inside <head>, or Safari makes a plain bookmark instead of an app
+APPTAGS='<title>Watchtower Study Companion</title><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WT Study"><meta name="theme-color" content="#2f6b5e"><link rel="apple-touch-icon" href="wsc-icon-180.png">'
+HEAD='''<style>#netpill{position:fixed;right:10px;bottom:84px;z-index:99;font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #ddd;color:#555;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;transition:opacity .4s}#netpill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#3a9a5b}#netpill.off i{background:#c8862a}#netpill.fade{opacity:0}</style>
 <script type="application/json" id="embeddedWeeks">'''+json.dumps(wk,ensure_ascii=False).replace('</','<\\/')+'</script>\n'
 t=re.search(r'<title>[^<]*</title>',h).group(0); h=h.replace(t,t+'\n'+HEAD,1)
+k=h.lower().index('</head>'); h=h[:k]+APPTAGS+h[k:]
 old='  if (!manualPick) pickDue();'
 assert old in h
 h=h.replace(old,"  if (!weeks.length){ try { weeks = JSON.parse(document.getElementById('embeddedWeeks').textContent) || []; } catch(e){} if (weeks.length) dbState = 'ok'; }\n"+old,1)
