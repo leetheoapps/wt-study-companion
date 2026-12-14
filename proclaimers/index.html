@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proclaimers Study Guide</title>
+<meta name="claude:search" content="A chapter-by-chapter study guide app for a 33-chapter book on the modern history of a Bible-based faith. Each chapter has a deep blue header with its theme verse, color-coded sections with explanations, exact quotes, full scripture cards, memory cards, a recap and review questions. Text can be highlighted in six colors, like a study Bible app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, reverent, studious; a well-made study edition.
+   IDEA: a bound study book — deep blue cloth cover, gold stamping, cream pages.
+   PICTURE: gold-rimmed open book with a witness's raised scroll, rays behind it.
+   COLOUR and TYPE: deep blue #142a4f, gold #c9a24a, paper white; Source Serif 4 + Source Sans 3.
+   LAYOUT: hero band, then a single reading column of color-coded sections; bottom pill menu. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#14171c);--card:light-dark(#ffffff,#1d2128);--ink:light-dark(#1d2230,#e7e3d8);--mute:light-dark(#5b6272,#a5a9b3);--line:light-dark(#e3ddcf,#2e333c);--blue:#142a4f;--gold:#c9a24a;--gold2:light-dark(#8a6a1c,#e0bd68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Proclaimers"><meta name="theme-color" content="#142a4f"><link rel="apple-touch-icon" href="pks-icon-180.png"></head>
+<body>
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 0%,#23457c 0%,var(--blue) 55%,#0c1a33 100%);color:#f3ecdc;padding:28px 0 34px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.crumb{display:flex;gap:10px;align-items:center;font-size:15px;color:#d9c89c;margin-bottom:14px;flex-wrap:wrap}
+.crumb button{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,74,.5);color:#f3ecdc;border-radius:999px;padding:8px 14px;min-height:40px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:6px 0 10px;text-wrap:balance;font-weight:700}
+.kicker{color:var(--gold);font-weight:700;font-size:15px}
+.meta{color:#cfc3a3;font-size:15px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+@media(max-width:600px){.heroGrid{grid-template-columns:minmax(0,1fr)}.heroArt{display:none}}
+.themeV{margin-top:18px;border-left:3px solid var(--gold);padding:6px 0 6px 16px;font-family:"Source Serif 4",serif;font-size:18px;color:#f6efdf}
+.themeV small{display:block;color:var(--gold);font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:14px;margin-top:6px}
+</style>
+<header class="hero" id="hero"><div class="wrap" id="heroIn"><p class="kicker">Jehovah’s Witnesses—Proclaimers of God’s Kingdom</p><h1>Study guide</h1><p class="meta">Loading…</p></div></header>
+
+<style>
+main{padding:22px 0 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.main-pt{border-left:5px solid var(--gold)}
+.main-pt h2{font-size:15px;font-family:"Source Sans 3",sans-serif;color:var(--gold2);margin:0 0 6px;letter-spacing:.02em}
+.main-pt p{margin:0;font-family:"Source Serif 4",serif;font-size:19px;line-height:1.5}
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jumps a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;color:var(--ink);text-decoration:none;font-size:15px;min-height:40px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.sec{margin:30px 0}
+.sec-h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.sec-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.sec-ic svg{width:26px;height:26px}
+.sec-h h2{font-size:clamp(23px,4vw,29px);line-height:1.15;margin:0}
+.sec-h .num{font-size:13px;color:var(--mute);font-weight:700}
+.sec-body{border-left:3px solid var(--c);padding-left:16px;margin-left:21px}
+.sec-body p{margin:12px 0}
+h3.sub{font-size:20px;margin:22px 0 4px;color:var(--c)}
+blockquote.q{margin:16px 0;padding:14px 16px 12px;background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:12px;font-family:"Source Serif 4",serif;font-size:18px;line-height:1.5;position:relative}
+blockquote.q .lab{display:block;font-family:"Source Sans 3",sans-serif;font-size:13px;font-weight:700;color:var(--c);margin-bottom:4px}
+.verse{margin:16px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px}
+.verse .vt{font-family:"Source Serif 4",serif;font-size:17.5px;margin:0}
+.verse .vr{font-weight:700;color:var(--gold2);font-size:15px;margin-top:6px}
+.verse .vu{color:var(--mute);font-size:15px;margin-top:2px}
+.explain{margin:16px 0;border-radius:12px;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);padding:14px 16px;background:color-mix(in srgb,var(--c) 5%,transparent)}
+.explain .et{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--c);margin-bottom:4px}
+.explain .et svg{width:20px;height:20px;flex:none}
+.explain p{margin:0}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0}
+.ic{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px}
+.ic h4{margin:0 0 4px;font-size:17px}.ic p{margin:0;font-size:16px}
+.ic .hook{margin-top:8px;font-weight:700;color:var(--c);font-size:15px}
+.steps{counter-reset:s;margin:16px 0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700}
+.step h4{margin:2px 0 2px;font-size:17px}.step p{margin:0;font-size:16px}
+.tl{margin:18px 0;position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:color-mix(in srgb,var(--c) 45%,transparent)}
+.tli{position:relative;margin:0 0 12px}
+.tli::before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.tli b{color:var(--c)}
+</style>
+<main id="main" class="wrap"></main>
+
+<style>
+.band{background:linear-gradient(160deg,#0f2040,#142a4f);color:#f3ecdc;border-radius:20px;padding:22px;margin:34px 0}
+.band h2{margin:0 0 14px;font-size:24px}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.mc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;position:relative}
+.mc .n{position:absolute;top:10px;right:12px;font-family:"Source Serif 4",serif;font-size:28px;opacity:.35}
+.mc .mi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:8px}
+.mc .mi svg{width:22px;height:22px;color:#fff}
+.mc h4{margin:0;font-size:17px}.mc .hk{color:var(--gold);font-weight:700;font-size:15px;margin:2px 0 6px}.mc p{margin:0;font-size:15.5px;color:#e2dac6}
+.band mark.uh{color:#1d2230}
+.rec ol{margin:6px 0 0;padding-left:22px}.rec li{margin:6px 0}
+.qs li{margin:8px 0}
+.note{color:var(--mute);font-size:14.5px;margin:30px 0 0}
+.home-sec{margin:26px 0 8px;font-size:15px;font-weight:700;color:var(--gold2)}
+.chl{display:grid;gap:8px}
+.chb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);min-height:56px}
+.chb .cn{font-family:"Source Serif 4",serif;font-size:22px;font-weight:700;color:var(--blue);text-align:center}
+:root[data-theme=dark] .chb .cn{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chb .cn{color:var(--gold)}}
+.chb .tg{font-size:13px;color:var(--mute)}
+.chb[disabled]{opacity:.55;cursor:default}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.pager button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px;min-height:48px;max-width:48%}
+</style>
+
+<style>
+#fm{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);transition:transform .25s ease;z-index:30;display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);max-width:calc(100vw - 24px)}
+#fm.show{transform:translate(-50%,0)}
+#fm button{border:0;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+#fm button+button{background:var(--bg)}
+#sheet{position:fixed;inset:0;z-index:50;display:none}
+#sheet.open{display:block}
+#sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#sheet .pn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:75vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+#sheet .pn h3{margin:4px 8px 10px;font-size:18px}
+#sheet .pn button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:12px;border-radius:10px;min-height:48px}
+#sheet .pn button.cur{background:var(--bg);font-weight:700}
+#colBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:31;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,42,79,.85);display:grid;place-items:center}
+#colBtn span{width:20px;height:20px;border-radius:50%;border:2px solid #fff}
+mark.uh{background:#ffd84d;color:inherit;border-radius:3px;padding:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.uh.c1{background:#b5e39a}mark.uh.c2{background:#9fd8f8}mark.uh.c3{background:#cfb6f0}mark.uh.c4{background:#f8b4cf}mark.uh.c5{background:#ffc591}
+mark.uh.sel{outline:2px solid currentColor;outline-offset:1px}
+:root[data-theme=dark] mark.uh{background:rgba(240,200,60,.42)}:root[data-theme=dark] mark.uh.c1{background:rgba(120,200,90,.40)}:root[data-theme=dark] mark.uh.c2{background:rgba(90,175,235,.42)}:root[data-theme=dark] mark.uh.c3{background:rgba(165,125,230,.45)}:root[data-theme=dark] mark.uh.c4{background:rgba(235,110,160,.42)}:root[data-theme=dark] mark.uh.c5{background:rgba(245,150,70,.42)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark.uh{background:rgba(240,200,60,.42)}:root:not([data-theme=light]) mark.uh.c1{background:rgba(120,200,90,.40)}:root:not([data-theme=light]) mark.uh.c2{background:rgba(90,175,235,.42)}:root:not([data-theme=light]) mark.uh.c3{background:rgba(165,125,230,.45)}:root:not([data-theme=light]) mark.uh.c4{background:rgba(235,110,160,.42)}:root:not([data-theme=light]) mark.uh.c5{background:rgba(245,150,70,.42)}}
+.hero mark.uh,.band mark.uh{color:#1d2230!important}
+[data-hl]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#hlbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#hlbar .sw{width:44px;height:44px;border-radius:50%;border:2px solid transparent}
+#hlbar .sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+#hlbar .sep{width:1px;height:32px;background:var(--line)}
+#hlbar .tx{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-weight:600}
+#hlDel{background:#8a3b2e!important;color:#fff!important;border-color:#8a3b2e!important}
+#hlbar[hidden]{display:none!important}
+@media print{#fm,#sheet,#colBtn,#hlbar,.pager,.crumb button{display:none!important}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}mark.uh{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding-bottom:0}}
+</style>
+<nav id="fm" aria-label="Section menu"><button type="button" id="fmTop">↑ Top</button><button type="button" id="fmSec"><span class="dot" id="fmDot"></span><span id="fmName">Sections</span></button></nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Sections"><div class="bd"></div><div class="pn"><h3>Sections</h3><div id="sheetList"></div></div></div>
+<button type="button" id="colBtn" aria-label="Highlight color"><span id="colDot"></span></button>
+
+<script>
+{
+const ICONS={
+gavel:'<path d="M14 4l6 6M12 6l6 6M10.5 7.5l6 6M4 20l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M3 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="currentColor"/>',
+scales:'<path d="M12 3v18M6 21h12M4 7h16M7 7l-3 7h6zM17 7l-3 7h6z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+speech:'<path d="M4 5h16v10H9l-5 4z" fill="currentColor"/><path d="M8 9h8M8 12h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+cloud:'<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" fill="currentColor"/>',
+tent:'<path d="M12 4L3 20h18z" fill="currentColor"/><path d="M12 11l-3 9h6z" fill="#fff" opacity=".85"/>',
+star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="currentColor"/>',
+book:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="currentColor"/><path d="M12 6v14" stroke="#fff" stroke-width="1.4"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'};
+const ic=(n)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.book)+'</svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const main=document.getElementById('main'),heroIn=document.getElementById('heroIn');
+let INDEX=null,CH=null,cache={};
+
+const BOOK_ART='<svg viewBox="0 0 160 140" width="150" aria-hidden="true"><defs><radialGradient id="gl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f2d58a" stop-opacity=".55"/><stop offset="1" stop-color="#f2d58a" stop-opacity="0"/></radialGradient></defs><circle cx="80" cy="58" r="62" fill="url(#gl)"/><g stroke="#c9a24a" stroke-width="1.2" opacity=".6">'+Array.from({length:11},(_,i)=>{const a=(-160+i*14)*Math.PI/180;return `<line x1="80" y1="60" x2="${80+70*Math.cos(a)}" y2="${60+70*Math.sin(a)}"/>`}).join('')+'</g><path d="M18 78c22-8 44-8 62 4 18-12 40-12 62-4v42c-22-8-44-8-62 4-18-12-40-12-62-4z" fill="#f6efdf" stroke="#c9a24a" stroke-width="3"/><path d="M80 82v42" stroke="#c9a24a" stroke-width="2"/><g stroke="#b9ad91" stroke-width="2" stroke-linecap="round"><path d="M30 92h38M30 101h38M30 110h30M92 92h38M92 101h38M92 110h30"/></g></svg>';
+
+/* ---------- data ---------- */
+async function getJSON(p){if(cache[p])return cache[p];const r=await fetch(p);if(!r.ok)throw new Error(p);return cache[p]=await r.json();}
+
+/* ---------- home ---------- */
+function renderHome(){
+  hlHide();CH=null;document.title='Proclaimers Study Guide';
+  heroIn.innerHTML=`<div class="heroGrid"><div><p class="kicker">Study guide</p><h1>Jehovah’s Witnesses—Proclaimers of God’s Kingdom</h1><p class="meta">33 chapters · seven sections · highlights, quotes and scriptures for each chapter</p></div><div class="heroArt">${BOOK_ART}</div></div>`;
+  main.innerHTML=INDEX.map(s=>`<h2 class="home-sec">${esc(s.section)}</h2><div class="chl">`+s.chapters.map(c=>`<button class="chb" data-go="${c.n}" ${c.ready?'':'disabled'}><span class="cn">${c.n}</span><span>${esc(c.title)}${c.ready?'':'<br><span class="tg">Coming soon</span>'}</span><span aria-hidden="true">${c.ready?'›':''}</span></button>`).join('')+'</div>').join('')+`<p class="note">Built from the book’s text on the Watchtower Online Library. Scripture cards use the New World Translation (2013). Quotes marked “From the chapter” are word for word from the book.</p>`;
+  SECS=[];fmUpdate();
+}
+
+/* ---------- chapter ---------- */
+let SECS=[];
+function blockHTML(b,sid,i,V){
+  const k=sid+':'+i;
+  switch(b.t){
+    case 'p':return `<p data-hl="${k}">${esc(b.text)}</p>`;
+    case 'h':return `<h3 class="sub">${esc(b.text)}</h3>`;
+    case 'q':return `<blockquote class="q"><span class="lab">From the chapter</span><span data-hl="${k}">${esc(b.text)}</span></blockquote>`;
+    case 'v':return `<div class="verse"><p class="vt" data-hl="${k}">${esc(V[b.ref]||'')}</p><div class="vr">${esc(b.ref)}</div>${b.use?`<div class="vu">${esc(b.use)}</div>`:''}</div>`;
+    case 'explain':return `<div class="explain"><div class="et">${ic('bulb')}<span>Made clear: ${esc(b.term)}</span></div><p data-hl="${k}">${esc(b.text)}</p></div>`;
+    case 'cards':return `<div class="cards2">`+b.items.map((c,j)=>`<div class="ic"><h4>${esc(c.title)}</h4><p data-hl="${k}.${j}">${esc(c.text)}</p>${c.hook?`<div class="hook">${esc(c.hook)}</div>`:''}</div>`).join('')+`</div>`;
+    case 'steps':return `<div class="steps">`+b.items.map((c,j)=>`<div class="step"><div><h4>${esc(c.title)}</h4><p data-hl="${k}.${j}">${esc(c.text)}</p></div></div>`).join('')+`</div>`;
+    case 'timeline':return `<div class="tl">`+b.items.map((c,j)=>`<div class="tli" data-hl="${k}.${j}"><b>${esc(c.label)}:</b> ${esc(c.text)}</div>`).join('')+`</div>`;
+  }return '';
+}
+async function renderChapter(n){
+  hlHide();
+  const meta=INDEX.flatMap(s=>s.chapters).find(c=>c.n===n);
+  if(!meta||!meta.ready){location.hash='';return;}
+  let d;try{d=await getJSON('data/ch'+pad(n)+'.json');}catch(e){main.innerHTML='<p>Could not load this chapter. Please try again.</p>';return;}
+  CH=d;document.title='Chapter '+n+' · Proclaimers Study Guide';
+  const V=d.verses||{};
+  heroIn.innerHTML=`<div class="crumb"><button type="button" id="back">‹ All chapters</button><span>${esc(d.part)}</span></div><p class="kicker">Chapter ${d.n} · ${esc(d.pages)}</p><h1>${esc(d.title)}</h1><div class="themeV"><span data-hl="hero:0">${esc(d.theme.text)}</span><small>${esc(d.theme.ref)} (NWT 2013)</small></div>`;
+  SECS=d.sections.map(s=>({id:s.id,title:s.title,color:s.color}));
+  let h=`<div class="card main-pt"><h2>The main point</h2><p data-hl="main:0">${esc(d.mainPoint)}</p><div class="jumps">`+d.sections.map(s=>`<a href="#ch-${n}" data-jump="${s.id}"><span class="dot" style="background:${s.color}"></span>${esc(s.title)}</a>`).join('')+`</div></div>`;
+  if(d.opening)h+=`<p data-hl="open:0">${esc(d.opening)}</p>`;
+  d.sections.forEach((s,si)=>{
+    h+=`<section class="sec" id="s-${s.id}" style="--c:${s.color}"><div class="sec-h"><div class="sec-ic" style="background:${s.color}">${ic(s.icon)}</div><div><div class="num">Part ${si+1} of ${d.sections.length}</div><h2>${esc(s.title)}</h2></div></div><div class="sec-body">`+s.blocks.map((b,i)=>blockHTML(b,s.id,i,V)).join('')+`</div></section>`;
+  });
+  if(d.memory)h+=`<div class="band" id="s-memory"><h2>Memory cards</h2><div class="mem">`+d.memory.map((m,i)=>`<div class="mc"><span class="n">${i+1}</span><div class="mi" style="background:${m.color}">${ic(m.icon)}</div><h4>${esc(m.title)}</h4><div class="hk">${esc(m.hook)}</div><p data-hl="mem:${i}">${esc(m.text)}</p></div>`).join('')+`</div></div>`;
+  h+=`<div class="card rec" id="s-remember"><h2 class="serif" style="margin:0 0 4px;font-size:24px">To remember</h2><ol>`+d.remember.map((r,i)=>`<li data-hl="rec:${i}">${esc(r)}</li>`).join('')+`</ol></div>`;
+  h+=`<div class="card qs" id="s-review"><h2 class="serif" style="margin:0 0 4px;font-size:24px">Review questions</h2><ol>`+d.questions.map((r,i)=>`<li data-hl="rq:${i}">${esc(r)}</li>`).join('')+`</ol></div>`;
+  const all=INDEX.flatMap(s=>s.chapters),idx=all.findIndex(c=>c.n===n),prev=all[idx-1],next=all[idx+1];
+  h+=`<div class="pager">${prev&&prev.ready?`<button data-go="${prev.n}">‹ Chapter ${prev.n}</button>`:'<span></span>'}${next&&next.ready?`<button data-go="${next.n}">Chapter ${next.n} ›</button>`:'<span></span>'}</div>`;
+  h+=`<p class="note">Quotes marked “From the chapter” are word for word from the book. Explanations, headings, memory cards and questions are study helps added for this guide. Scripture cards use the New World Translation (2013); the book itself quotes the 1984 edition. To highlight: rest a finger on a word for half a second, then glide. Tap a highlight to change its color or delete it. <a href="${esc(d.wol)}">Read the chapter on wol.jw.org</a></p>`;
+  SECS.push({id:'memory',title:'Memory cards',color:'#142a4f'},{id:'remember',title:'To remember',color:'#c9a24a'},{id:'review',title:'Review questions',color:'#5b6272'});
+  main.innerHTML=h;
+  window.scrollTo(0,0);
+  await hlLoad('ch'+pad(n));
+  hlPaintAll(document.body);fmUpdate();
+}
+
+/* ---------- routing ---------- */
+function route(){const m=location.hash.match(/^#ch-(\d+)$/);if(m)renderChapter(+m[1]);else renderHome();}
+document.addEventListener('click',e=>{
+  const g=e.target.closest&&e.target.closest('[data-go]');if(g){location.hash='ch-'+g.dataset.go;return;}
+  if(e.target.closest&&e.target.closest('#back')){location.hash='';return;}
+  const j=e.target.closest&&e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById('s-'+j.dataset.jump)?.scrollIntoView({behavior:'smooth'});}
+});
+window.addEventListener('hashchange',route);
+
+/* ---------- floating section menu ---------- */
+const fm=document.getElementById('fm'),sheet=document.getElementById('sheet');
+let lastY=0;
+function curSec(){let cur=SECS[0];for(const s of SECS){const el=document.getElementById('s-'+s.id);if(el&&el.getBoundingClientRect().top<120)cur=s;}return cur;}
+function fmUpdate(){
+  const y=scrollY,atEnd=innerHeight+y>=document.documentElement.scrollHeight-40,hero=document.getElementById('hero').offsetHeight;
+  if(y<hero||(y>lastY&&!atEnd))fm.classList.remove('show');else if(y<lastY||atEnd)fm.classList.add('show');
+  lastY=y;const c=SECS.length?curSec():null;
+  document.getElementById('fmSec').style.display=SECS.length?'':'none';
+  if(c){document.getElementById('fmName').textContent=c.title;document.getElementById('fmDot').style.background=c.color;}
+}
+addEventListener('scroll',()=>requestAnimationFrame(fmUpdate),{passive:true});
+document.getElementById('fmTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.getElementById('fmSec').onclick=()=>{const c=curSec();document.getElementById('sheetList').innerHTML=SECS.map(s=>`<button type="button" data-sj="${s.id}" class="${c&&c.id===s.id?'cur':''}"><span class="dot" style="background:${s.color}"></span>${esc(s.title)}</button>`).join('');sheet.classList.add('open');};
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-sj]');if(b){sheet.classList.remove('open');document.getElementById('s-'+b.dataset.sj)?.scrollIntoView({behavior:'smooth'});}else if(e.target.classList.contains('bd'))sheet.classList.remove('open');});
+addEventListener('keydown',e=>{if(e.key==='Escape'){sheet.classList.remove('open');hlHide();}});
+
+/* ---------- highlights: storage ---------- */
+let mine={hl:{}},hlKey=null,db=null,uid=null,saveT=0,loadedFresh=false;
+const LS=k=>'jvsg-'+k;
+(async()=>{try{db=await claude.use('db');const u=await claude.use('user');if(db&&u)uid=await u.id();if(hlKey&&db&&uid)hlRemote(hlKey);}catch(e){}})();
+async function hlLoad(key){
+  hlKey=key;loadedFresh=false;
+  try{mine={hl:Object.assign({},(JSON.parse(localStorage.getItem(LS(key))||'{}').hl)||{})};}catch(e){mine={hl:{}};}
+  if(db&&uid)hlRemote(key);
+}
+async function hlRemote(key){
+  try{const snap=await db.doc('data/users/'+uid+'/hl-'+key).get();if(key!==hlKey)return;
+    if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data()));mine={hl:Object.assign({},d.hl||{})};try{localStorage.setItem(LS(key),JSON.stringify(mine));}catch(e){}hlPaintAll(document.body);}
+    if(!(snap.metadata&&snap.metadata.fromCache))loadedFresh=true;}catch(e){}
+}
+function save(){
+  try{localStorage.setItem(LS(hlKey),JSON.stringify(mine));}catch(e){}
+  clearTimeout(saveT);const key=hlKey,data=JSON.parse(JSON.stringify(mine));
+  saveT=setTimeout(async()=>{if(db&&uid){try{await db.doc('data/users/'+uid+'/hl-'+key).set(data);}catch(e){}}},400);
+}
+
+/* ---------- highlighter (hold, then glide) ---------- */
+const HL_SEL='[data-hl]',HL_COLS=['#ffd84d','#b5e39a','#9fd8f8','#cfb6f0','#f8b4cf','#ffc591', 'transparent'],HL_NAMES=['Yellow','Green','Blue','Purple','Pink','Orange', 'Blue underline'];
+let hlColor=0;try{hlColor=Math.min(6,Math.max(0,+JSON.parse(localStorage.getItem('jvsg-hlc')||'0')||0));}catch(e){}
+const hlC=r=>(r[2]|0);
+let hlPreview=null,hlPending=null,hlJustGlided=0;
+function hlTextNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const a=[];let n;while((n=w.nextNode()))a.push(n);return a;}
+function hlUnpaint(el){el.querySelectorAll('mark.uh').forEach(mk=>mk.replaceWith(...mk.childNodes));el.normalize();}
+function hlAdd(list,nr){let s=nr[0],e=nr[1];const c=hlC(nr);const rs=(list||[]).filter(x=>x[1]>x[0]).map(x=>[x[0],x[1],hlC(x)]);let grew=true;
+  while(grew){grew=false;for(const r of rs)if(r[2]===c&&r[0]<=e&&r[1]>=s&&(r[0]<s||r[1]>e)){s=Math.min(s,r[0]);e=Math.max(e,r[1]);grew=true;}}
+  const out=[];for(const r of rs){if(r[1]<=s||r[0]>=e){if(!(r[2]===c&&(r[1]===s||r[0]===e)))out.push(r);continue;}if(r[2]===c)continue;if(r[0]<s)out.push([r[0],s,r[2]]);if(r[1]>e)out.push([e,r[1],r[2]]);}
+  out.push([s,e,c]);return out.sort((a,b)=>a[0]-b[0]);}
+function hlPaint(el){
+  hlUnpaint(el);const k=el.dataset.hl,saved=(mine.hl||{})[k]||[],pv=hlPreview&&hlPreview[k];
+  const rs=pv?hlAdd(saved,pv):saved;if(!rs.length)return;let pos=0;
+  for(const t of hlTextNodes(el)){const v=t.nodeValue,len=v.length,s0=pos;pos+=len;const parts=[];
+    rs.forEach(r=>{const s=Math.max(r[0],s0),e=Math.min(r[1],s0+len);if(e>s)parts.push([s-s0,e-s0,r[0],hlC(r)]);});
+    if(!parts.length)continue;const frag=document.createDocumentFragment();let c=0;
+    for(const [s,e,start,col] of parts){if(s>c)frag.appendChild(document.createTextNode(v.slice(c,s)));const mk=document.createElement('mark');mk.className='uh'+(col?' c'+col:'');mk.dataset.s=start;mk.textContent=v.slice(s,e);frag.appendChild(mk);c=e;}
+    if(c<len)frag.appendChild(document.createTextNode(v.slice(c)));t.replaceWith(frag);}
+}
+function hlPaintAll(root){if(root)root.querySelectorAll(HL_SEL).forEach(hlPaint);}
+function hlMap(el){if(el._hlMap)return el._hlMap;const chars=[];for(const t of hlTextNodes(el)){const v=t.nodeValue;for(let i=0;i<v.length;i++){const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+1);const b=r.getClientRects()[0]||r.getBoundingClientRect();chars.push(b&&b.width+b.height>0?{l:b.left,r:b.right,t:b.top,b:b.bottom}:null);}}return(el._hlMap=chars);}
+function hlOffsetAt(el,x,y){const m=hlMap(el);let best=-1,bd=Infinity,after=false;for(let i=0;i<m.length;i++){const c=m[i];if(!c)continue;const dy=y<c.t?c.t-y:(y>c.b?y-c.b:0);const dx=x<c.l?c.l-x:(x>c.r?x-c.r:0);const d=dy*4+dx;if(d<bd){bd=d;best=i;after=x>(c.l+c.r)/2;}}return best<0?0:best+(after?1:0);}
+let hlG=null;
+function hlEls(){return[...document.querySelectorAll(HL_SEL)].filter(el=>el.getClientRects().length);}
+function hlPosAt(x,y){const hit=document.elementFromPoint(x,y),el=hit&&hit.closest?hit.closest(HL_SEL):null;if(!el||!hlG)return null;const i=hlG.els.indexOf(el);if(i<0)return null;return{i,o:hlOffsetAt(el,x,y)};}
+function hlPreviewFrom(a,b){const[s,e]=(a.i<b.i||(a.i===b.i&&a.o<=b.o))?[a,b]:[b,a];const pv={};
+  for(let i=s.i;i<=e.i;i++){const el=hlG.els[i],txt=el.textContent,len=txt.length;let st=i===s.i?s.o:0,en=i===e.i?e.o:len;
+    if(i===s.i)while(st>0&&/\S/.test(txt[st-1]))st--;if(i===e.i){if(en===st)en=st+1;while(en<len&&/\S/.test(txt[en]))en++;}
+    if(en>st)pv[el.dataset.hl]=[st,en,hlColor];}return pv;}
+function hlRepaintGlide(){const keys=new Set(Object.keys(hlPreview||{}).concat(hlG?hlG.touched:[]));for(const el of(hlG?hlG.els:[]))if(keys.has(el.dataset.hl))hlPaint(el);if(hlG)hlG.touched=Object.keys(hlPreview||{});}
+function hlGlideStart(x,y){const els=hlEls();els.forEach(el=>{delete el._hlMap;});hlG={els,anchor:null,touched:[]};const p=hlPosAt(x,y);if(!p){hlG=null;return false;}hlG.anchor=p;hlHide();hlPreview=hlPreviewFrom(p,p);hlRepaintGlide();return true;}
+function hlGlideMove(x,y){if(!hlG)return;const p=hlPosAt(x,y);if(!p)return;hlPreview=hlPreviewFrom(hlG.anchor,p);hlRepaintGlide();}
+function hlGlideEnd(commit){if(!hlG)return;const pv=hlPreview||{};hlPreview=null;
+  if(commit&&Object.keys(pv).length&&hlKey){mine.hl=Object.assign({},mine.hl||{});for(const k in pv)mine.hl[k]=hlAdd(mine.hl[k],pv[k]);save();}
+  const els=hlG.els;hlG=null;hlJustGlided=Date.now();els.forEach(el=>{delete el._hlMap;hlPaint(el);});}
+const inZone=t=>t&&t.closest&&t.closest(HL_SEL)&&(t.closest('#main')||t.closest('#hero'));
+let hlT=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1){if(hlT){clearTimeout(hlT.timer);hlT=null;}return;}const t=e.touches[0];if(!inZone(e.target)||!hlKey)return;hlT={x:t.clientX,y:t.clientY,active:false};hlT.timer=setTimeout(()=>{if(hlT&&hlGlideStart(hlT.x,hlT.y))hlT.active=true;},450);},{passive:true});
+document.addEventListener('touchmove',e=>{if(!hlT)return;const t=e.touches[0];if(!hlT.active){if(Math.abs(t.clientX-hlT.x)>10||Math.abs(t.clientY-hlT.y)>10){clearTimeout(hlT.timer);hlT=null;}return;}e.preventDefault();if(!hlT.raf){hlT.raf=requestAnimationFrame(()=>{if(hlT){hlT.raf=0;hlGlideMove(hlT.mx,hlT.my);}});}hlT.mx=t.clientX;hlT.my=t.clientY;},{passive:false});
+document.addEventListener('touchend',e=>{if(!hlT)return;clearTimeout(hlT.timer);if(hlT.active){e.preventDefault();hlGlideEnd(true);}hlT=null;},{passive:false});
+document.addEventListener('touchcancel',()=>{if(!hlT)return;clearTimeout(hlT.timer);if(hlT.active)hlGlideEnd(false);hlT=null;});
+document.addEventListener('contextmenu',e=>{if(inZone(e.target)&&(!e.pointerType||e.pointerType!=='mouse'))e.preventDefault();});
+let hlM=null;
+document.addEventListener('mousedown',e=>{if(e.button!==0||!inZone(e.target)||!hlKey)return;hlM={x:e.clientX,y:e.clientY,active:false};});
+document.addEventListener('mousemove',e=>{if(!hlM)return;if(!hlM.active){if(Math.abs(e.clientX-hlM.x)+Math.abs(e.clientY-hlM.y)<6)return;hlM.active=hlGlideStart(hlM.x,hlM.y);if(!hlM.active){hlM=null;return;}}e.preventDefault();hlGlideMove(e.clientX,e.clientY);});
+document.addEventListener('mouseup',()=>{if(hlM&&hlM.active)hlGlideEnd(true);hlM=null;});
+
+const hlBar=document.createElement('div');hlBar.id='hlbar';hlBar.hidden=true;
+hlBar.innerHTML=HL_COLS.map((c,i)=>`<button type="button" class="sw" data-c="${i}" style="background:${c}" aria-label="${HL_NAMES[i]}"></button>`).join('')+'<span class="sep"></span><button type="button" class="tx" id="hlDel">Delete</button><button type="button" class="tx" id="hlX" aria-label="Close">✕</button>';
+document.body.appendChild(hlBar);
+/* underline swatch, pop-up after a slide, and the bar closing itself after 4 seconds (same as Watchtower Conductor) */
+function hlUlDot(el){ if (!el) return; const u = hlColor === 6; el.style.background = u ? 'transparent' : HL_COLS[hlColor]; el.classList.toggle('hlul', u); el.innerHTML = u ? '<u>U</u>' : ''; }
+{ const u = hlBar.querySelector('.sw[data-c="6"]'); if (u && !u.querySelector('u')){ u.classList.add('ul'); u.style.background = ''; u.innerHTML = '<u>U</u>'; } }
+{ const st = document.createElement('style'); st.textContent = "mark.uh.c6,:root mark.uh.c6{background:transparent!important;-webkit-text-decoration:underline #2f6fd6;text-decoration:underline #2f6fd6;text-decoration-thickness:2.5px;text-underline-offset:3px;text-decoration-skip-ink:none}:root[data-theme=\"dark\"] mark.uh.c6{text-decoration-color:#6ea8ff}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) mark.uh.c6{text-decoration-color:#6ea8ff}}#hlbar .sw.ul{background:transparent!important;color:#2f6fd6;font-weight:800;font-size:20px;line-height:1;display:inline-flex;align-items:center;justify-content:center}#hlbar .sw.ul u,.hlul u{text-decoration-line:underline;text-decoration-color:#2f6fd6;text-decoration-thickness:2.5px;text-underline-offset:3px;color:#2f6fd6}.hlul{display:inline-flex!important;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:12px;line-height:1;color:#2f6fd6;background:transparent!important}"; (document.head || document.body).appendChild(st); }
+{ let t = 0; const arm = () => { clearTimeout(t); t = setTimeout(() => { if (!hlBar.hidden) hlHide(); }, 4000); };
+  new MutationObserver(() => { if (hlBar.hidden) clearTimeout(t); else arm(); }).observe(hlBar, {attributes: true, attributeFilter: ['hidden']});
+  hlBar.addEventListener('pointerdown', () => { if (!hlBar.hidden) arm(); }); }
+const hlGlideEnd0 = hlGlideEnd;
+hlGlideEnd = function(commit){
+  const pv = (commit && hlPreview) ? Object.assign({}, hlPreview) : null;
+  hlGlideEnd0(commit);
+  const k0 = pv && Object.keys(pv)[0]; if (!k0) return;
+  const el = [...document.querySelectorAll('[data-hl]')].find(x => x.dataset.hl === k0 && x.getClientRects().length); if (!el) return;
+  let mk = null; el.querySelectorAll('mark.uh').forEach(m => { if (+m.dataset.s <= pv[k0][0] && (!mk || +m.dataset.s >= +mk.dataset.s)) mk = m; });
+  if (!mk) return;
+  const j = hlJustGlided; hlJustGlided = 0; mk.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); hlJustGlided = j;
+};
+
+const colDot=document.getElementById('colDot');hlUlDot(colDot);
+function hlHide(){hlBar.hidden=true;hlPending=null;document.querySelectorAll('mark.uh.sel').forEach(x=>x.classList.remove('sel'));}
+function showBar(mode,cur){hlBar.querySelector('#hlDel').style.display=mode==='hl'?'':'none';hlBar.querySelector('.sep').style.display=mode==='hl'?'':'none';hlBar.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===cur)));hlBar.hidden=false;}
+document.getElementById('colBtn').addEventListener('click',e=>{e.stopPropagation();if(!hlBar.hidden&&!hlPending){hlHide();return;}hlHide();showBar('color',hlColor);});
+document.addEventListener('click',e=>{
+  if(!e.target||!e.target.closest||e.target.closest('#hlbar')||e.target.closest('#colBtn'))return;
+  if(Date.now()-hlJustGlided<600)return;
+  const mk=e.target.closest('mark.uh');
+  if(mk){const el=mk.closest(HL_SEL);if(!el)return;document.querySelectorAll('mark.uh.sel').forEach(x=>x.classList.remove('sel'));el.querySelectorAll('mark.uh').forEach(x=>{if(x.dataset.s===mk.dataset.s)x.classList.add('sel');});
+    const r=((mine.hl||{})[el.dataset.hl]||[]).find(r=>r[0]===+mk.dataset.s);hlPending={el,s:+mk.dataset.s};showBar('hl',r?hlC(r):0);return;}
+  if(!hlBar.hidden)hlHide();
+});
+hlBar.addEventListener('mousedown',ev=>ev.preventDefault());
+hlBar.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;e.preventDefault();const p=hlPending;
+  if(b.classList.contains('sw')){const c=+b.dataset.c;hlColor=c;try{localStorage.setItem('jvsg-hlc',JSON.stringify(c));}catch(x){}colDot.style.background=HL_COLS[c];
+    if(p){const k=p.el.dataset.hl,list=(mine.hl[k]||[]),r=list.find(r=>r[0]===p.s);if(r){mine.hl=Object.assign({},mine.hl);mine.hl[k]=hlAdd(list.filter(x=>x!==r),[r[0],r[1],c]);hlPaint(p.el);save();}}
+    hlHide();return;}
+  if(b.id==='hlDel'&&p){const k=p.el.dataset.hl;mine.hl=Object.assign({},mine.hl||{});const list=(mine.hl[k]||[]).filter(r=>r[0]!==p.s);if(list.length)mine.hl[k]=list;else delete mine.hl[k];hlPaint(p.el);save();}
+  hlHide();
+});
+
+/* ---------- start ---------- */
+getJSON('data/index.json').then(d=>{INDEX=d;route();}).catch(()=>{main.innerHTML='<p>Could not load the study guide. Please reload.</p>';});
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</body>
+</html>
