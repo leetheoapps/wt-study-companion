@@ -20,6 +20,10 @@ TAIL='''<div id="netpill" aria-live="polite"><i></i><span></span></div>
 '''
 k=h.rindex('</body>');h=h[:k]+TAIL+h[k:]
 os.makedirs('pwa/weeks',exist_ok=True)
+# Safety check: home-screen settings must sit inside <head>, or Safari makes a plain bookmark instead of an app.
+_e=re.search(r'</head\s*>',h,re.I)
+for _k in ('apple-mobile-web-app-capable','rel="manifest"','apple-touch-icon'):
+    assert _e and 0<=h.find(_k)<_e.start(), 'STOP: '+_k+' is missing or outside <head>; Safari will not install this as an app'
 open('pwa/index.html','w',encoding='utf-8').write(h)
 shutil.copy('weeks/index.json','pwa/weeks/index.json')
 for x in json.load(open('weeks/index.json')): shutil.copy(f'weeks/{x}.json',f'pwa/weeks/{x}.json')
